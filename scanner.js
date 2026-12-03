@@ -1,4 +1,5 @@
 const axios = require("axios");
+const cheerio = require("cheerio");
 
 async function main() {
   const res = await axios.get(
@@ -10,15 +11,16 @@ async function main() {
     }
   );
 
-  const html = res.data;
+  const $ = cheerio.load(res.data);
 
-  const products = html.match(/GuoShi.{0,500}/g) || [];
+  console.log("TITLE:", $("title").text());
 
-  console.log("PRODUCTS:", products.length);
+  $("h2").each((i, el) => {
+    const text = $(el).text().trim();
 
-  products.slice(0, 20).forEach((p, i) => {
-    console.log(`\n=== PRODUCT ${i + 1} ===`);
-    console.log(p);
+    if (text.length > 0) {
+      console.log(i, text);
+    }
   });
 }
 
