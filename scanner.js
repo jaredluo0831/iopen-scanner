@@ -2,25 +2,24 @@ const axios = require("axios");
 const cheerio = require("cheerio");
 
 async function main() {
-  const res = await axios.get(
-    "https://mall.iopenmall.tw/001928/index.php",
-    {
-      headers: {
-        "User-Agent": "Mozilla/5.0"
-      }
+  const url =
+    "https://mall.iopenmall.tw/001928/index.php?action=product_detail&prod_no=P0192810115083";
+
+  const res = await axios.get(url, {
+    headers: {
+      "User-Agent": "Mozilla/5.0"
     }
-  );
+  });
 
   const $ = cheerio.load(res.data);
 
-  $("a[href*='prod_no']").each((i, el) => {
-    const href = $(el).attr("href");
-    const text = $(el).text().trim();
+  console.log("TITLE:", $("title").text());
 
-    console.log("-----");
-    console.log(text);
-    console.log(href);
-  });
+  const text = $("body").text();
+
+  const prices = text.match(/\$[\d,]+/g) || [];
+
+  console.log(prices);
 }
 
 main();
