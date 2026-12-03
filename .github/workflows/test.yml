@@ -1,14 +1,19 @@
-name: Test
+name: iOPEN Scanner
 
 on:
   workflow_dispatch:
 
 jobs:
-  test:
+  scan:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Hello
-        run: |
-          echo "iOPEN Scanner Ready"
-          echo "GitHub Actions Working"
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm install
+
+      - run: node scanner.js
