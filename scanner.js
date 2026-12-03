@@ -13,14 +13,13 @@ async function main() {
 
   const $ = cheerio.load(res.data);
 
-  console.log("TITLE:", $("title").text());
-
-  $("h2").each((i, el) => {
+  $("a[href*='prod_no']").each((i, el) => {
+    const href = $(el).attr("href");
     const text = $(el).text().trim();
 
-    if (text.length > 0) {
-      console.log(i, text);
-    }
+    console.log("-----");
+    console.log(text);
+    console.log(href);
   });
 }
 
