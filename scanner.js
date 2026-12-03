@@ -12,19 +12,16 @@ async function main() {
 
   const html = res.data;
 
-  const keywords = [
-    "price",
-    "selling_price",
-    "sale_price",
-    "market_price",
-    "discount"
-  ];
+  const lines = html
+    .split("\n")
+    .filter(
+      line =>
+        line.includes("selling_price") ||
+        line.includes("price") ||
+        line.includes("discount")
+    );
 
-  keywords.forEach(k => {
-    if (html.includes(k)) {
-      console.log("FOUND:", k);
-    }
-  });
+  lines.forEach(line => console.log(line));
 }
 
 main();
