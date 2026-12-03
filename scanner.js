@@ -12,9 +12,14 @@ async function main() {
 
   const html = res.data;
 
-  const matches = html.match(/page=\d+/g) || [];
+  const products = html.match(/GuoShi.{0,500}/g) || [];
 
-  console.log([...new Set(matches)]);
+  console.log("PRODUCTS:", products.length);
+
+  products.slice(0, 20).forEach((p, i) => {
+    console.log(`\n=== PRODUCT ${i + 1} ===`);
+    console.log(p);
+  });
 }
 
 main();
