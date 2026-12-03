@@ -1,4 +1,5 @@
 const axios = require("axios");
+const cheerio = require("cheerio");
 
 async function main() {
   const url = "https://mall.iopenmall.tw/001928/index.php";
@@ -9,8 +10,19 @@ async function main() {
     }
   });
 
-  console.log("STATUS:", res.status);
-  console.log("HTML LENGTH:", res.data.length);
+  const $ = cheerio.load(res.data);
+
+  console.log("TITLE:", $("title").text());
+
+  $("body")
+    .text()
+    .split("\n")
+    .map(x => x.trim())
+    .filter(x => x.length > 20)
+    .slice(0, 50)
+    .forEach(x => {
+      console.log(x);
+    });
 }
 
 main();
