@@ -1,0 +1,14 @@
+name: Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hello
+        run: |
+          echo "iOPEN Scanner Ready"
+          echo "GitHub Actions Working"
